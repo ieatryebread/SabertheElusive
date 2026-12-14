@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cj6lm1dnuehg3"]
+
+[ext_resource type="Script" uid="uid://k75xqcpml3wh" path="res://handcrank.gd" id="1_skex7"]
+[ext_resource type="Texture2D" uid="uid://i6wpuxgyadkh" path="res://graphics/Hand Crank.png" id="1_ueiq4"]
+[ext_resource type="AudioStream" uid="uid://vonx58imfr7h" path="res://sounds/crank noise.wav" id="2_g8gjl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_skex7"]
+size = Vector2(12, 12)
+
+[node name="handcrank" type="Area2D" unique_id=16517520]
+script = ExtResource("1_skex7")
+
+[node name="CrankNoise" type="AudioStreamPlayer2D" parent="." unique_id=2095547298]
+stream = ExtResource("2_g8gjl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=193602670]
+texture = ExtResource("1_ueiq4")
+centered = false
+offset = Vector2(-27, -15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065877400]
+position = Vector2(-16, 1)
+shape = SubResource("RectangleShape2D_skex7")
+
+[connection signal="mouse_shape_entered" from="." to="." method="_on_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="." to="." method="_on_mouse_shape_exited"]

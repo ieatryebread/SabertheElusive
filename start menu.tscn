@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c7mi6scryfldl"]
+
+[ext_resource type="Script" uid="uid://qxehvwqk254x" path="res://node_2d.gd" id="1_usdp3"]
+[ext_resource type="AudioStream" uid="uid://bi70tay5xvnmc" path="res://sounds/start music.wav" id="2_obnf1"]
+
+[node name="Node2D" type="Control" unique_id=602561353]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_usdp3")
+
+[node name="Control" type="VBoxContainer" parent="." unique_id=2133830346]
+layout_mode = 1
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="start" type="Button" parent="Control" unique_id=169895806]
+layout_mode = 2
+text = "start"
+
+[node name="options" type="Button" parent="Control" unique_id=1088741629]
+layout_mode = 2
+text = "options"
+
+[node name="quit" type="Button" parent="Control" unique_id=291224442]
+layout_mode = 2
+text = "quit"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1118240289]
+stream = ExtResource("2_obnf1")
+autoplay = true
+
+[connection signal="pressed" from="Control/start" to="." method="_on_start_pressed"]

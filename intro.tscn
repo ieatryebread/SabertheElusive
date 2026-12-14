@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://dpsj3q08mgy8r"]
+
+[ext_resource type="Script" uid="uid://b1yyc3s2c718f" path="res://intro white color.gd" id="1_7a8ye"]
+[ext_resource type="Texture2D" uid="uid://cue7eetawitmf" path="res://graphics/intro cut scene.png" id="1_ayt76"]
+[ext_resource type="Script" uid="uid://cmm8wx7e0bvmb" path="res://intro.gd" id="2_7a8ye"]
+[ext_resource type="Script" uid="uid://ce30378wp0gv7" path="res://start.gd" id="4_0a7ni"]
+[ext_resource type="AudioStream" uid="uid://bi70tay5xvnmc" path="res://sounds/start music.wav" id="5_y72e6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a7ni"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y72e6"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2rf6"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(0, 180, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6ycx"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(320, 180, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpxxx"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(0, 360, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk2oa"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(320, 360, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ufi4"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(0, 540, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0kys"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(320, 540, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0rr7"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(0, 720, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wby50"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(320, 720, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsd0a"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(0, 900, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smii7"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(320, 900, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmx7j"]
+atlas = ExtResource("1_ayt76")
+region = Rect2(0, 1080, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0pbec"]
+animations = [{
+"frames": [{
+"duration": 7.3,
+"texture": SubResource("AtlasTexture_0a7ni")
+}, {
+"duration": 7.3,
+"texture": SubResource("AtlasTexture_y72e6")
+}, {
+"duration": 7.3,
+"texture": SubResource("AtlasTexture_u2rf6")
+}, {
+"duration": 5.6,
+"texture": SubResource("AtlasTexture_y6ycx")
+}, {
+"duration": 5.6,
+"texture": SubResource("AtlasTexture_dpxxx")
+}, {
+"duration": 5.6,
+"texture": SubResource("AtlasTexture_y6ycx")
+}, {
+"duration": 5.6,
+"texture": SubResource("AtlasTexture_dpxxx")
+}, {
+"duration": 7.3,
+"texture": SubResource("AtlasTexture_dk2oa")
+}, {
+"duration": 7.3,
+"texture": SubResource("AtlasTexture_7ufi4")
+}, {
+"duration": 7.3,
+"texture": SubResource("AtlasTexture_h0kys")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_d0rr7")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wby50")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_xsd0a")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_smii7")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_dmx7j")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=2114454453]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7a8ye")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=375803667]
+position = Vector2(576, 324.00003)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_0pbec")
+frame = 14
+frame_progress = 1.0
+script = ExtResource("2_7a8ye")
+
+[node name="Button" type="Button" parent="." unique_id=264756343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 808.0
+offset_top = 542.0
+offset_right = -62.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "click to skip"
+script = ExtResource("4_0a7ni")
+
+[node name="StartMusic" type="AudioStreamPlayer" parent="." unique_id=1480034698]
+stream = ExtResource("5_y72e6")
+volume_db = -12.235
+autoplay = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

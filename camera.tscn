@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b2orvbocmsub3"]
+
+[ext_resource type="Script" uid="uid://dq0ug3dvttxv1" path="res://camera.gd" id="1_u5kg4"]
+
+[node name="camera" type="Camera2D" unique_id=688498991]
+zoom = Vector2(1.05, 1.05)
+script = ExtResource("1_u5kg4")
+max_shake = 1.51

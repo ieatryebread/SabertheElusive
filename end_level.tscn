@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://dugxrk5n8g8yy"]
+
+[ext_resource type="Texture2D" uid="uid://tdv3t6hbl8t1" path="res://graphics/ending sequence.png" id="1_we7v3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrpp8"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0lwy"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kluuo"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(0, 180, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_452na"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(320, 180, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cja2t"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(0, 360, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4uht"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(320, 360, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftle8"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(0, 540, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0jsb"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(320, 540, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psm2e"]
+atlas = ExtResource("1_we7v3")
+region = Rect2(0, 720, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0pbec"]
+animations = [{
+"frames": [{
+"duration": 8.72,
+"texture": SubResource("AtlasTexture_mrpp8")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_k0lwy")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_kluuo")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_452na")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_cja2t")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_l4uht")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_ftle8")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_o0jsb")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_psm2e")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="end sequence" type="Node2D" unique_id=1138013422]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1746042091]
+position = Vector2(576, 324.00003)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_0pbec")
+autoplay = "default"
+frame = 8
+frame_progress = 1.0
+
+[node name="Label" type="Label" parent="AnimatedSprite2D" unique_id=1639937307]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.38889
+offset_top = -50.555565
+offset_right = -185.0
+offset_bottom = -207.55557
+grow_horizontal = 2
+grow_vertical = 2
+text = "the end"
